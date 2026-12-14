@@ -1,0 +1,11 @@
+import React from 'react';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useApp } from "../context/AppContext";
+import api from "../services/api";
+export default function Cart() {
+  const {cart,updateQty,removeCart,clearCart,user,t}=useApp(); const [address,setAddress]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(false); const navigate=useNavigate();
+  const total=cart.reduce((n,x)=>n+x.price*x.quantity,0);
+  const checkout=async()=>{if(!user)return navigate("/login");setBusy(true);setError("");try{await api.post("/orders",{items:cart.map(x=>({productId:x._id,quantity:x.quantity})),shippingAddress:address});clearCart();alert("Order placed successfully!");navigate("/orders");}catch(e){setError(e.response?.data?.message||"Could not place order.");}finally{setBusy(false);}};
+  return <main className="container page"><h1>{t("Your shopping cart","உங்கள் ஷாப்பிங் கார்ட்")}</h1>{!cart.length?<div className="empty"><div>🛍️</div><h3>Your cart is empty</h3><Link className="primary inline" to="/">Continue shopping</Link></div>:<div className="cartLayout"><section className="panel">{cart.map(item=><div className="cartItem" key={item._id}><img src={item.imageUrl}/><div className="cartDetails"><b>{item.name}</b><strong>₹{item.price}</strong><div className="qty"><button onClick={()=>updateQty(item._id,item.quantity-1)}>-</button><span>{item.quantity}</span><button onClick={()=>updateQty(item._id,item.quantity+1)}>+</button><button className="remove" onClick={()=>removeCart(item._id)}>Remove</button></div></div></div>)}</section><aside className="panel summary"><h2>Order summary</h2><div className="summaryLine"><span>Subtotal</span><b>₹{total.toLocaleString("en-IN")}</b></div><div className="summaryLine"><span>Delivery</span><b>Free</b></div><div className="summaryLine total"><span>Total</span><b>₹{total.toLocaleString("en-IN")}</b></div><label>Delivery address<textarea rows="3" value={address} onChange={e=>setAddress(e.target.value)} placeholder="Enter complete address"/></label><small>Payment: Cash on Delivery (COD)</small>{error&&<div className="notice error">{error}</div>}<button className="primary full" disabled={busy||!address.trim()} onClick={checkout}>{busy?"Placing...":"Place order"}</button></aside></div>}</main>;
+}

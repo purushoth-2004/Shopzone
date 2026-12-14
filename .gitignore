@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+*.log
+.DS_Store
+SHOPZONE_FULL_AUDIT.txt

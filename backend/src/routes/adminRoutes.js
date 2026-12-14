@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { protect, allow } from "../middleware/auth.js";
+import { overview, listSellers, setSellerStatus, listAdminProducts, moderateProduct, listAllOrders } from "../controllers/adminController.js";
+const router = Router();
+router.use(protect, allow("admin"));
+router.get("/overview", overview);
+router.get("/sellers", listSellers);
+router.patch("/sellers/:id/status", setSellerStatus);
+router.get("/products", listAdminProducts);
+router.patch("/products/:id/status", moderateProduct);
+router.get("/orders", listAllOrders);
+export default router;

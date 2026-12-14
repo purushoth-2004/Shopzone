@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { protect, allow } from "../middleware/auth.js";
+import { myProducts, createProduct, updateProduct, deactivateProduct, sellerOrders, updateSellerOrder } from "../controllers/sellerController.js";
+const router = Router();
+router.use(protect, allow("seller"));
+router.get("/products", myProducts);
+router.post("/products", createProduct);
+router.patch("/products/:id", updateProduct);
+router.delete("/products/:id", deactivateProduct);
+router.get("/orders", sellerOrders);
+router.patch("/orders/:id/status", updateSellerOrder);
+export default router;
