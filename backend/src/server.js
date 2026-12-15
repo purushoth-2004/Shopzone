@@ -1,4 +1,4 @@
-﻿import notificationRoutes from "./routes/notificationRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -35,4 +35,3 @@ connectDB().then(() => app.listen(port, () => console.log(`ShopZone API running 
   .catch(err => { console.error("MongoDB connection failed:", err.message); process.exit(1); });
 
 app.use('/api/notifications', notificationRoutes);
-
