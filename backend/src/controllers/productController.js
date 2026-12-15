@@ -5,7 +5,7 @@ export async function listProducts(req, res) {
   const filter = { status: "approved", isActive: true, stock: { $gt: 0 } };
   if (category) filter.category = category;
   if (q) filter.$text = { $search: q };
-  const products = await Product.find(filter).populate("seller", "name").sort({ createdAt: -1 }).limit(100);
+  const products = await Product.find(filter).populate("seller", "name").sort({ createdAt: -1 });
   res.json({ products });
 }
 export async function getProduct(req, res) {
@@ -13,3 +13,4 @@ export async function getProduct(req, res) {
   if (!product) return res.status(404).json({ message: "Product not found." });
   res.json({ product });
 }
+

@@ -76,7 +76,7 @@ export function AppProvider({ children }) {
   const isWishlisted = id => wishlist.some(x => x._id === id);
 
   const value = useMemo(() => ({
-    user, cart, wishlist, lang, setLang: v => {
+    user, setUser, cart, wishlist, lang, setLang: v => {
       setLang(v);
       localStorage.setItem("shopzone_lang", v);
     },
